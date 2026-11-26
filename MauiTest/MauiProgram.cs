@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using MauiTest.ViewModel;
+using Microsoft.Extensions.Logging;
 
 namespace MauiTest
 {
@@ -17,6 +18,12 @@ namespace MauiTest
 
 #if DEBUG
     		builder.Logging.AddDebug();
+            builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddTransient<DetailPage>();
+
+            builder.Services.AddSingleton<MainViewModel>();
+            builder.Services.AddTransient<DetailViewModel>();
+
 #endif
 
             return builder.Build();
