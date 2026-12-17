@@ -7,10 +7,11 @@ namespace MauiTest.ViewModel
 {
     public partial class MainViewModel : ObservableObject
     {
-
-        public MainViewModel()
+        IConnectivity connectivity;
+        public MainViewModel(IConnectivity connectivity)
         {
             Items = new ObservableCollection<string>();
+            this.connectivity = connectivity;
         }
 
         [ObservableProperty]
@@ -20,10 +21,16 @@ namespace MauiTest.ViewModel
         string text;
 
         [RelayCommand]
-        void Add()
+        async Task Add()
         {
             if (string.IsNullOrEmpty(text))
                 return;
+
+            if (connectivity.NetworkAccess != NetworkAccess.Internet)
+            {
+                await Shell.Current.DisplayAlert("Uh Oh!", "No Internet", "OK");
+                return;
+            }
 
             items.Add(Text);
             Text = string.Empty;

@@ -23,7 +23,7 @@ namespace MauiTest
 
             builder.Services.AddSingleton<MainViewModel>();
             builder.Services.AddTransient<DetailViewModel>();
-
+            builder.Services.AddSingleton<IConnectivity>(Connectivity.Current);
 #endif
 
             return builder.Build();
